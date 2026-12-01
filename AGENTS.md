@@ -1,5 +1,8 @@
 # herdr
 
+SigmaOS component: **SigmaOS-herdr**.
+
+
 Terminal based agent runtime for coding agents.
 
 ## Scope and Audience
