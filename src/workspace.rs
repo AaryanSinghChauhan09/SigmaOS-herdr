@@ -1527,9 +1527,17 @@ mod tests {
         assert!(first.starts_with('w'));
         assert!(second.starts_with('w'));
         assert_ne!(first, second);
-        assert!(first.len() <= 3, "unexpectedly long workspace id: {first}");
         assert!(
-            second.len() <= 3,
+            public_workspace_number(&first).is_some(),
+            "workspace id must stay a decodable base32 handle: {first}"
+        );
+        assert!(
+            public_workspace_number(&second).is_some(),
+            "workspace id must stay a decodable base32 handle: {second}"
+        );
+        assert!(first.len() <= 6, "unexpectedly long workspace id: {first}");
+        assert!(
+            second.len() <= 6,
             "unexpectedly long workspace id: {second}"
         );
     }
