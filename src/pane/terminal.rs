@@ -4930,11 +4930,14 @@ mod tests {
 
         let backend = ratatui::backend::TestBackend::new(20, 1);
         let mut terminal = ratatui::Terminal::new(backend).unwrap();
+        let mut rendered = ratatui::buffer::Buffer::empty(Rect::new(0, 0, 20, 1));
         terminal
-            .draw(|frame| pane.render(frame, Rect::new(0, 0, 20, 1), false))
+            .draw(|frame| {
+                pane.render(frame, Rect::new(0, 0, 20, 1), false);
+                rendered = frame.buffer_mut().clone();
+            })
             .unwrap();
-        let buffer = terminal.backend().buffer();
-
+        let buffer = &rendered;
         assert_eq!(buffer[(0, 0)].symbol(), "ｶ\u{ff9e}");
         assert_eq!(
             buffer[(1, 0)].symbol(),

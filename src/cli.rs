@@ -145,7 +145,7 @@ fn channel_set(args: &[String]) -> std::io::Result<i32> {
     } else {
         String::new()
     };
-    if let Err(err) = content.parse::<toml::Value>() {
+    if let Err(err) = toml::from_str::<toml::Table>(&content) {
         eprintln!(
             "config file at {} is invalid TOML: {err}. Fix it before changing the update channel.",
             path.display()
@@ -159,7 +159,7 @@ fn channel_set(args: &[String]) -> std::io::Result<i32> {
         "channel",
         &format!("\"{channel}\""),
     );
-    if let Err(err) = updated.parse::<toml::Value>() {
+    if let Err(err) = toml::from_str::<toml::Table>(&updated) {
         eprintln!(
             "changing the update channel would make {} invalid TOML: {err}; leaving config unchanged",
             path.display()
@@ -303,8 +303,8 @@ fn config_reset_keys(args: &[String]) -> std::io::Result<i32> {
     }
 
     let content = std::fs::read_to_string(&path)?;
-    let parsed = match content.parse::<toml::Value>() {
-        Ok(value) => value,
+    let table = match toml::from_str::<toml::Table>(&content) {
+        Ok(table) => table,
         Err(err) => {
             eprintln!(
                 "config file at {} is invalid TOML: {err}. Fix it manually or move it aside to use defaults.",
@@ -313,14 +313,6 @@ fn config_reset_keys(args: &[String]) -> std::io::Result<i32> {
             return Ok(1);
         }
     };
-    let Some(table) = parsed.as_table() else {
-        eprintln!(
-            "config file at {} is invalid TOML: top-level config must be a table.",
-            path.display()
-        );
-        return Ok(1);
-    };
-
     if !table.contains_key("keys") {
         println!(
             "No [keys] config found in {}. Built-in v2 keybindings already apply.",
@@ -337,7 +329,7 @@ fn config_reset_keys(args: &[String]) -> std::io::Result<i32> {
         );
         return Ok(1);
     }
-    if let Err(err) = updated.parse::<toml::Value>() {
+    if let Err(err) = toml::from_str::<toml::Table>(&updated) {
         eprintln!(
             "removing keybinding config would make {} invalid TOML: {err}; leaving config unchanged",
             path.display()

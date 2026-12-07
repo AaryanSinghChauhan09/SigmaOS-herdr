@@ -254,7 +254,8 @@ mod tests {
         use sha2::{Digest, Sha256};
 
         let encoded = bincode::serde::encode_to_vec(frame, bincode::config::standard()).unwrap();
-        format!("{:x}", Sha256::digest(encoded))
+        let digest = Sha256::digest(encoded);
+        digest.iter().map(|b| format!("{b:02x}")).collect()
     }
 
     fn full_app_characterization_state(uri: &str) -> AppState {
