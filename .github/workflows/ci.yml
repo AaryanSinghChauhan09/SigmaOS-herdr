@@ -52,7 +52,9 @@ jobs:
           - os: macos-latest
             kind: unix
             nextest_filter: not binary(live_handoff)
-          - os: windows-latest
+          # windows-2022, not windows-latest: the latest image ships VS 18
+          # (MSVC 14.52) whose STL rejects zig 0.15.2's bundled Clang.
+          - os: windows-2022
             kind: windows
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
