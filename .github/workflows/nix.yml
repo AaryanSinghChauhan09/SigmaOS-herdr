@@ -15,7 +15,7 @@ on:
       - "skills/**"
       - "vendor/**"
   push:
-    branches: [master]
+    branches: [master, main]
     paths:
       - ".github/workflows/nix.yml"
       - "assets/**"
