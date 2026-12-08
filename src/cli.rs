@@ -711,11 +711,17 @@ pub(super) fn parse_attach_target(args: &[String], usage: &str) -> Result<(Strin
 
 pub(super) fn print_response(response: &serde_json::Value) -> std::io::Result<i32> {
     if response.get("error").is_some() {
-        eprintln!("{}", serde_json::to_string(response).unwrap());
+        eprintln!(
+            "{}",
+            serde_json::to_string(response).expect("response serialization is infallible")
+        );
         return Ok(1);
     }
 
-    println!("{}", serde_json::to_string(response).unwrap());
+    println!(
+        "{}",
+        serde_json::to_string(response).expect("response serialization is infallible")
+    );
     Ok(0)
 }
 
@@ -726,7 +732,10 @@ pub(super) fn send_ok_request(method: Method) -> std::io::Result<i32> {
     })?;
 
     if response.get("error").is_some() {
-        eprintln!("{}", serde_json::to_string(&response).unwrap());
+        eprintln!(
+            "{}",
+            serde_json::to_string(&response).expect("response serialization is infallible")
+        );
         return Ok(1);
     }
 
@@ -982,7 +991,7 @@ fn print_session_error(code: &str, message: &str) {
                 "message": message,
             }
         }))
-        .unwrap()
+        .expect("response serialization is infallible")
     );
 }
 
@@ -1012,7 +1021,10 @@ fn print_session_help() {
 }
 
 fn _print_json<T: Serialize>(value: &T) {
-    println!("{}", serde_json::to_string(value).unwrap());
+    match serde_json::to_string(value) {
+        Ok(s) => println!("{s}"),
+        Err(err) => eprintln!("failed to serialize response: {err}"),
+    }
 }
 
 #[cfg(test)]

@@ -43,7 +43,7 @@ pub(super) fn wait_for_output(
                             message: err.to_string(),
                         },
                     })
-                    .unwrap(),
+                    .expect("response serialization is infallible"),
                 ));
             }
         },
@@ -75,7 +75,9 @@ pub(super) fn wait_for_output(
         if value.get("error").is_some() {
             let mut value = value;
             value["id"] = serde_json::Value::String(request_id.clone());
-            return Ok(Some(serde_json::to_string(&value).unwrap()));
+            return Ok(Some(
+                serde_json::to_string(&value).expect("response serialization is infallible"),
+            ));
         }
 
         let read_value = value["result"]["read"].clone();
@@ -89,7 +91,7 @@ pub(super) fn wait_for_output(
                         message: "failed to decode pane read result".into(),
                     },
                 })
-                .unwrap(),
+                .expect("response serialization is infallible"),
             ));
         };
 
@@ -107,7 +109,7 @@ pub(super) fn wait_for_output(
                         read,
                     },
                 })
-                .unwrap(),
+                .expect("response serialization is infallible"),
             ));
         }
 
@@ -121,7 +123,7 @@ pub(super) fn wait_for_output(
                         message: "timed out waiting for output match".into(),
                     },
                 })
-                .unwrap(),
+                .expect("response serialization is infallible"),
             ));
         }
 
@@ -672,12 +674,20 @@ pub(super) fn wait_for_event(
 
     let subscription = match event_match_subscription(&request_id, params.match_event) {
         Ok(subscription) => subscription,
-        Err(response) => return Ok(Some(serde_json::to_string(&response).unwrap())),
+        Err(response) => {
+            return Ok(Some(
+                serde_json::to_string(&response).expect("response serialization is infallible"),
+            ))
+        }
     };
     let mut active = match ActiveSubscription::new(subscription, &request_id, 0, api_tx, event_hub)
     {
         Ok(active) => active,
-        Err(response) => return Ok(Some(serde_json::to_string(&response).unwrap())),
+        Err(response) => {
+            return Ok(Some(
+                serde_json::to_string(&response).expect("response serialization is infallible"),
+            ))
+        }
     };
 
     loop {
@@ -706,7 +716,7 @@ pub(super) fn wait_for_event(
                         message: "timed out waiting for event match".into(),
                     },
                 })
-                .unwrap(),
+                .expect("response serialization is infallible"),
             ));
         }
 
@@ -745,7 +755,7 @@ fn wait_matched_response(request_id: &str, event: serde_json::Value) -> String {
                 message: "failed to decode matched event".into(),
             },
         })
-        .unwrap();
+        .expect("response serialization is infallible");
     };
 
     let SubscriptionEventData::PaneAgentStatusChanged(data) = event.data else {
@@ -756,7 +766,7 @@ fn wait_matched_response(request_id: &str, event: serde_json::Value) -> String {
                 message: "events.wait currently supports pane agent status matches".into(),
             },
         })
-        .unwrap();
+        .expect("response serialization is infallible");
     };
 
     serde_json::to_string(&SuccessResponse {
@@ -776,7 +786,7 @@ fn wait_matched_response(request_id: &str, event: serde_json::Value) -> String {
             },
         },
     })
-    .unwrap()
+    .expect("response serialization is infallible")
 }
 
 #[cfg(test)]

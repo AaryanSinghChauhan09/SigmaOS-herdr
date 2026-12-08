@@ -134,7 +134,9 @@ impl App {
             return tab_not_found(id, &target.tab_id);
         };
         self.state.switch_workspace_tab(ws_idx, tab_idx);
-        let tab = self.tab_info(ws_idx, tab_idx).unwrap();
+        let tab = self
+            .tab_info(ws_idx, tab_idx)
+            .expect("tab info must exist for validated tab id");
 
         encode_success(id, ResponseResult::TabInfo { tab })
     }
@@ -168,12 +170,16 @@ impl App {
         self.emit_event(EventEnvelope {
             event: EventKind::TabRenamed,
             data: EventData::TabRenamed {
-                tab_id: self.public_tab_id(ws_idx, tab_idx).unwrap(),
+                tab_id: self.public_tab_id(ws_idx, tab_idx).unwrap_or_else(|| {
+                    crate::workspace::public_tab_id_for_number(&workspace_id, tab_idx + 1)
+                }),
                 workspace_id: self.public_workspace_id(ws_idx),
                 label: params.label,
             },
         });
-        let tab = self.tab_info(ws_idx, tab_idx).unwrap();
+        let tab = self
+            .tab_info(ws_idx, tab_idx)
+            .expect("tab info must exist for validated tab id");
 
         encode_success(id, ResponseResult::TabInfo { tab })
     }

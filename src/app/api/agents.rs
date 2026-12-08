@@ -130,6 +130,12 @@ impl App {
             params.lines,
         );
 
+        let tab_id = self
+            .public_tab_id(resolved.ws_idx, resolved.tab_idx)
+            .unwrap_or_else(|| {
+                crate::workspace::public_tab_id_for_number(&workspace_id, resolved.tab_idx + 1)
+            });
+
         encode_success(
             id,
             ResponseResult::PaneRead {
@@ -138,9 +144,7 @@ impl App {
                         .public_pane_id(resolved.ws_idx, resolved.pane_id)
                         .unwrap_or_else(|| params.target.clone()),
                     workspace_id,
-                    tab_id: self
-                        .public_tab_id(resolved.ws_idx, resolved.tab_idx)
-                        .unwrap(),
+                    tab_id,
                     source: params.source,
                     format: params.format,
                     text: snapshot.text,
