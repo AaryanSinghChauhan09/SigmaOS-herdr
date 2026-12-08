@@ -970,7 +970,7 @@ mod tests {
     fn unique_test_path(name: &str) -> std::path::PathBuf {
         let nanos = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
-            .unwrap()
+            .unwrap_or_default()
             .as_nanos();
         let filename = format!("h{}-{nanos}.sock", std::process::id());
         #[cfg(unix)]

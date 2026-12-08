@@ -2274,7 +2274,7 @@ mod tests {
     fn unique_test_socket_path(name: &str) -> std::path::PathBuf {
         let nanos = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
-            .unwrap()
+            .unwrap_or_default()
             .as_nanos();
         std::path::PathBuf::from(format!(
             "/tmp/hu-{name}-{}-{nanos}.sock",
@@ -2341,7 +2341,7 @@ mod tests {
     fn set_test_config_home(name: &str) -> PathBuf {
         let nanos = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
-            .unwrap()
+            .unwrap_or_default()
             .as_nanos();
         let short_name: String = name.chars().take(4).collect();
         let dir = PathBuf::from(format!(

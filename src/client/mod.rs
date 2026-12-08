@@ -2806,7 +2806,7 @@ mod tests {
         fn with_name_fragment(name_fragment: &str, extension: &str, bytes: &[u8]) -> Self {
             let nanos = std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
-                .unwrap()
+                .unwrap_or_default()
                 .as_nanos();
             let path = std::env::temp_dir().join(format!(
                 "herdr-client-drop-{name_fragment}-{}-{nanos}.{extension}",
@@ -3387,7 +3387,7 @@ mod tests {
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
-                .unwrap()
+                .unwrap_or_default()
                 .as_nanos()
         ));
         std::fs::write(

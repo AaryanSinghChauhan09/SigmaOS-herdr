@@ -8,7 +8,7 @@ pub(super) fn temp_test_dir(name: &str) -> PathBuf {
         std::process::id(),
         SystemTime::now()
             .duration_since(UNIX_EPOCH)
-            .unwrap()
+            .unwrap_or_default()
             .as_nanos()
     );
     let path = std::env::temp_dir().join(unique);
