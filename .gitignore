@@ -26,3 +26,6 @@ __pycache__/
 
 /.wrangler/
 **/.wrangler/
+*.orig
+*.rej
+.DS_Store
