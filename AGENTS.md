@@ -5,6 +5,12 @@ SigmaOS component: **SigmaOS-herdr**.
 
 Terminal based agent runtime for coding agents.
 
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-herdr-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
+- Also load `~/.agents/skills/sigmaos-universal-component-maintenance/SKILL.md` (universal rules for all SigmaOS repos).
+- Also load `~/.agents/skills/sigmaos-engineering-principles-extended/SKILL.md` (domain-specific rules).
+
 ## Scope and Audience
 
 These instructions are layered.
@@ -281,3 +287,5 @@ These rules are final for anyone who is not a verified maintainer under Scope an
 ## Repository Skill
 
 - Read `.agents/skills/herdr-throwaway-repro/SKILL.md` before changing code, tests, manifests, or documentation.
+- Also load `~/.agents/skills/sigmaos-universal-component-maintenance/SKILL.md` (universal rules for all SigmaOS repos).
+- Also load `~/.agents/skills/sigmaos-engineering-principles-extended/SKILL.md` (domain-specific rules).
