@@ -1,6 +1,6 @@
 # SigmaOS-herdr
 
-SigmaOS -herdr component.
+> Forked from SigmaOS/herdr (MIT). See `SIGMAOS_FORK.md`.
 
 ## Overview
 
