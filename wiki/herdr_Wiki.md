@@ -1,6 +1,6 @@
 # SigmaOS-herdr Component Wiki
 
-SigmaOS SigmaOS-herdr component
+Agent session runtime for SigmaOS — persistent server hosting coding-agent terminals with status tracking and socket API
 
 ## Overview
 
