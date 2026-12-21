@@ -1,6 +1,6 @@
 [component]
 name = "herdr"
-description = "> Forked from SigmaOS/herdr (MIT). See `SIGMAOS_FORK.md`"
+description = "SigmaOS herdr component (upstream: omacom/herdr)"
 id = "sigmaos-herdr"
 kind = "component"
 license = "GPL-3.0-or-later"
