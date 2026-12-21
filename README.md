@@ -64,7 +64,7 @@ everything lives at [herdr.dev/docs](https://herdr.dev/docs/): [quick start](htt
 
 <a href="https://terminaltrove.com/"><img src="assets/sponsors/terminal-trove.png" alt="Terminal Trove" width="200" /></a>
 
-[Terminal Trove](https://terminaltrove.com/) and every backer listed in [SPONSORS.md](./SPONSORS.md) — thank you 🐑
+[Terminal Trove](https://terminaltrove.com/) and every backer listed in SPONSORS.md — thank you 🐑
 
 enterprise / partnership: hey@herdr.dev
 
