@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-herdr` code, tests, manifests, or doc
 | **Category** | Utilities |
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Not declared in COMPONENT.toml |
 | **Provides** | None declared |
 | **Depends on** | None declared |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** implemented
+- **Test Evidence:** 4845 cargo #[test] cases; see STATUS.md for verification evidence
+- **Next Milestone:** See STATUS.md §1 and wiki REMAINING_WORK.md backlog
+- **CI Workflows:** build-artifacts-manual.yml, ci.yml, issue-gate.yml, label-next-release-issues.yml, nix.yml, pr-gate.yml, preview.yml, release.yml, website.yml
+- **Git State:** `main` @ a103e26a; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
