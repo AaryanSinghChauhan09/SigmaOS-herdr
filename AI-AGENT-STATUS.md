@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-herdr
 - **Description:** > Forked from SigmaOS/herdr (MIT). See `SIGMAOS_FORK.md`
-- **Implementation:** Rust crate — 242 source file(s), ~219381 LOC
+- **Implementation:** Rust — 267 source file(s), ~237143 LOC + 16 shell script(s), ~1615 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** `tests/` present · **CI workflows:** 9
-- **Last commit:** docs: fix broken relative links in imported and component docs (2026-12-21)
+- **Last commit:** docs: fix relative links to LICENSE/examples (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
