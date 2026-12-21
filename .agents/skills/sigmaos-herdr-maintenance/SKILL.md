@@ -26,7 +26,7 @@ Use this skill whenever modifying `SigmaOS-herdr` code, tests, manifests, or doc
 ## 2. Current Status
 
 - **Working State:** Implemented — see STATUS.md
-- **Maturity:** Unspecified
+- **Maturity:** implemented
 - **Test Evidence:** 4845 cargo #[test] cases; see STATUS.md for verification evidence
 - **Next Milestone:** See STATUS.md §1 and wiki REMAINING_WORK.md backlog
 - **CI Workflows:** build-artifacts-manual.yml, ci.yml, issue-gate.yml, label-next-release-issues.yml, nix.yml, pr-gate.yml, preview.yml, release.yml, website.yml
