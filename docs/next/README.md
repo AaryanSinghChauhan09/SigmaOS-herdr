@@ -83,4 +83,4 @@ just check       # formatting, tests, and maintenance checks
 
 ## license
 
-Herdr is licensed under the [Apache License 2.0](LICENSE).
+Herdr is licensed under the [Apache License 2.0](../../LICENSE).
