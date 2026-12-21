@@ -1,7 +1,5 @@
 # SigmaOS-herdr
 
-> Forked from SigmaOS/herdr (MIT). See `SIGMAOS_FORK.md`.
-
 ## Overview
 
 `SigmaOS-herdr` is a SigmaOS component repository. It follows the fleet-wide

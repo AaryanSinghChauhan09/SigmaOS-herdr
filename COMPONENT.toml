@@ -1,6 +1,6 @@
 [component]
 name = "herdr"
-description = "SigmaOS herdr component (upstream: omacom/herdr)"
+description = "Agent session runtime for SigmaOS — persistent server hosting coding-agent terminals with status tracking and socket API"
 id = "sigmaos-herdr"
 kind = "component"
 license = "GPL-3.0-or-later"

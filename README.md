@@ -1,8 +1,5 @@
 # SigmaOS herdr
 
-> Forked from SigmaOS/herdr (MIT). See `SIGMAOS_FORK.md`.
-
-
 <p align="center">
   <img src="assets/logo.png" alt="herdr" width="100" />
 </p>
