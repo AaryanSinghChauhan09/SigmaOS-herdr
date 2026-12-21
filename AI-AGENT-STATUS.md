@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-herdr
-- **Description:** SigmaOS herdr component (upstream: omacom/herdr)
+- **Description:** Agent session runtime for SigmaOS — persistent server hosting coding-agent terminals with status tracking and socket API
 - **Implementation:** Rust — 267 source file(s), ~237143 LOC + 16 shell script(s), ~1615 LOC
 - **Language:** rust · **Maturity:** implemented
 - **Tests:** `tests/` present · **CI workflows:** 9
-- **Last commit:** docs: refresh STATUS.md what's-next + skill maturity + generated snapshots (2026-12-21)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** docs: normalize fork attribution + refresh README/wiki identity (2026-12-21)
+- **Working tree:** clean
 
 ## Connection status
 
