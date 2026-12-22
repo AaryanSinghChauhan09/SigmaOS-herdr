@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Herdr component for SigmaOS
+- **Description:** Agent session runtime for SigmaOS — persistent server hosting coding-agent terminals with status tracking and socket API
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `herdr` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
