@@ -1,5 +1,5 @@
 [component]
-name = "herdr"
+name = "SigmaOS-herdr"
 description = "Agent session runtime for SigmaOS — persistent server hosting coding-agent terminals with status tracking and socket API"
 id = "sigmaos-herdr"
 kind = "component"
