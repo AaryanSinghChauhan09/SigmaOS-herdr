@@ -9,10 +9,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Component:** SigmaOS-herdr
 - **Description:** Agent session runtime for SigmaOS — persistent server hosting coding-agent terminals with status tracking and socket API
 - **Implementation:** Rust — 267 source file(s), ~237143 LOC + 16 shell script(s), ~1615 LOC
-- **Language:** rust · **Maturity:** implemented
+- **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 9
 - **Last commit:** docs: add Build & Test section to AGENTS.md (2026-12-23)
-- **Working tree:** clean
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
@@ -25,7 +25,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 ## What's next
 
-- **Declared maturity:** `implemented`
+- **Declared maturity:** `Implemented`
 - Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
