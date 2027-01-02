@@ -1,6 +1,7 @@
 ## SigmaOS-herdr
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-herdr — Development Plan
 - [herdr_Wiki](herdr_Wiki.md) — SigmaOS-herdr Component Wiki
 
 ## Fleet
